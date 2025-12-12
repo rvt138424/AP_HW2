@@ -1,21 +1,13 @@
-import java.util.ArrayList;
+
 import java.util.Scanner;
 
 
-
 public class Main {
-
-//    public ArrayList<User> all_usesrs = new ArrayList<>();
     public static BankMnager bankMnager = new BankMnager();
     //vaghti dastoor transfer dade mishe bayad in tabe
     //niz ejra shavad dar ebteda
     public static boolean check_transfer(String cardnumber_to){
-        for(User usr : bankMnager.getAll_usesrs()){
-            if(usr.getCardNumber().equals(cardnumber_to)){
-                return true;
-            }
-        }
-        return false;
+        return bankMnager.checkcardnumexists(cardnumber_to);
     }
     public static void main(String[] args) {
         Scanner scn = new Scanner(System.in);
