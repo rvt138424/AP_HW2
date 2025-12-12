@@ -1,7 +1,9 @@
-import java.util.ArrayList;
 
+import java.util.HashMap;
 public class BankMnager {
-    private static ArrayList<User> all_usesrs = new ArrayList<>();
+
+    private static HashMap<String, User> usersByUsername = new HashMap<>();
+    private static HashMap<String, User> usersByCardNumber = new HashMap<>();
     private User currentuser = new User("MainUser",
             "Bank@84mrlat","Bank Rozhina",
             "6037000000000000","09330606704"
@@ -16,14 +18,16 @@ public class BankMnager {
     }
 
     public void addUser(User user) {
-        all_usesrs.add(user);
+
+        usersByUsername.put(user.getUsername(), user);
+        usersByCardNumber.put(user.getCardNumber(), user);
     }
 
 
 
-    public ArrayList<User> getAll_usesrs() {
-        return all_usesrs;
-    }
+//    public ArrayList<User> getAll_usesrs() {
+//        return all_usesrs;
+//    }
 
     public static String makecardnumber(){
         String cardNumber = "6037";
@@ -33,11 +37,11 @@ public class BankMnager {
             cardNumber += String.valueOf(qrand);
         }
         //check kardan inke tekrari nabashe
-        for(User user : all_usesrs){
-            if(cardNumber.equals(user.getCardNumber())){
-                cardNumber = makecardnumber();
-            }
+
+        if(usersByCardNumber.containsKey(cardNumber)){
+            cardNumber = makecardnumber();
         }
+
         return cardNumber;
     }
 
@@ -46,13 +50,11 @@ public class BankMnager {
             , String FullName, String PhoneNumber,
                          String Email) {
         //ebteda barresi yekta bodan username
-        for(User user : all_usesrs){
-            if(user.getUsername().equals(username)){
-                System.out.println("Error: "+"invalid username - " +
-                        " username already exists.");
-                return;
-            }
 
+        if(usersByUsername.containsKey(username)){
+            System.out.println("Error: "+"invalid username - " +
+                    " username already exists.");
+            return;
         }
         //barrasi valid boodan shomare telefon
         //aya ba 09 shro misha?
@@ -153,33 +155,33 @@ public class BankMnager {
     }
 
     public void login(String username,String password){
-        boolean match_username = false;
-        for(User usr : all_usesrs){
-            if(usr.getUsername().equals(username)){
-                usr.login(password);
-                match_username = true;
-            }
+        if(usersByUsername.containsKey(username)){
+            usersByUsername.get(username).login(password);
+            return;
         }
-        if(!match_username)
-            System.out.println("Error: "+"login failed !-wrong password!!");
+        System.out.println("Error: "+"login failed !-wrong password!!");
     }
+
 
     public User username_User(String username){
-        for (User usr : all_usesrs) {
-            if(usr.getUsername().equals(username))
-                return usr;
+
+        if(usersByUsername.containsKey(username)){
+            return usersByUsername.get(username);
         }
         return currentuser;
     }
+
 
     public User Cardnumber_User(String cardnumber){
-        for (User usr : all_usesrs) {
-            if(usr.getCardNumber().equals(cardnumber))
-                return usr;
+        if(usersByCardNumber.containsKey(cardnumber)) {
+            return usersByCardNumber.get(cardnumber);
         }
         return currentuser;
     }
 
+    public boolean checkcardnumexists(String cardnumber_to){
+        return usersByCardNumber.containsKey(cardnumber_to);
+    }
 
 
 }
